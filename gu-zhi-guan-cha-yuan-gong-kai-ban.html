@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>股指觀察員</title>
+<style>
+:root{--bg:#eef1f5;--surface:#fff;--text:#17202b;--dim:#55606d;--border:#d9dee5;--navy:#1f3a5f;--up:#147a34;--down:#c81e25;--best:#e10600;--alt:#f3f6fa;--amber:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#161c24;--text:#f0f2f5;--dim:#9aa5b1;--border:#2b3542;--up:#43c06e;--down:#f0564f;--best:#ff453a;--alt:#1b232e;--amber:#f0a13c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+main{max-width:1024px;margin:0 auto;padding:0 14px 36px}
+header{background:var(--navy);color:#fff;margin:0 -14px;padding:26px 20px 22px}
+header .wrap{max-width:996px;margin:0 auto}
+h1{margin:0;font-size:clamp(28px,6vw,40px);letter-spacing:.04em;line-height:1.15}
+.sub{margin:8px 0 0;color:#c9d8ea;font-size:15px;line-height:1.6}
+h2{font-size:clamp(19px,4vw,24px);margin:30px 2px 6px;line-height:1.35}
+.lede{color:var(--dim);font-size:14px;line-height:1.65;margin:0 2px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 12px}
+.chip{background:var(--surface);border:1.5px solid var(--best);border-radius:999px;padding:6px 11px;font-size:13px;font-variant-numeric:tabular-nums}
+.chip.plain{border-color:var(--border)}
+.card{background:var(--surface);border-radius:14px;box-shadow:0 1px 4px rgba(15,30,50,.10);overflow:hidden}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.idx-table{min-width:760px;font-size:15px}
+thead th{background:var(--navy);color:#fff;font-weight:600;padding:11px 10px;text-align:right;white-space:nowrap}
+thead th:first-child{text-align:left;padding-left:16px}
+tbody th,tbody td{padding:9px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--alt)}
+.r{text-align:right}.up{color:var(--up)}.down{color:var(--down)}.b{font-weight:700}
+.idx{text-align:left;padding-left:16px!important;font-weight:600}
+.idx .en{display:block;font-size:12px;color:var(--dim);font-weight:400;margin-top:1px}
+.close{font-weight:600}
+.best{display:inline-block;border:2px solid var(--best);border-radius:7px;padding:1px 5px;font-weight:700}
+.note{color:var(--dim);font-size:13px;line-height:1.7;margin:12px 2px 0}
+.target-table{font-size:14px;table-layout:fixed}
+.target-table col.c1{width:27%}.target-table col.c2{width:53%}.target-table col.c3{width:20%}
+.inst{text-align:left;padding-left:16px!important;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.barcell{position:relative;padding-left:8px!important;padding-right:8px!important}
+.bar{height:24px;border-radius:0 5px 5px 0;display:flex;align-items:center;justify-content:flex-end;color:#fff;font-weight:700;padding-right:7px;position:relative;z-index:1;min-width:52px}
+.ref{position:absolute;top:0;bottom:0;z-index:2;pointer-events:none}
+.ref.base{left:calc(8px + (100% - 16px)*0.77032);border-left:2px dashed var(--down)}
+.ref.median{left:calc(8px + (100% - 16px)*0.87895);border-left:2px solid var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:13px;margin:10px 2px 0}
+.legend .sw{display:inline-block;height:14px;vertical-align:-2px;margin-right:6px}
+footer{margin-top:32px;border-top:1px solid var(--border);padding-top:16px;color:var(--dim);font-size:13px;line-height:1.75}
+footer .disc{color:var(--text);font-weight:600}
+@media(max-width:560px){main{padding:0 10px 30px}header{margin:0 -10px;padding:22px 16px 18px}.sub{font-size:14px}.chip{font-size:12.5px;padding:5px 9px}.target-table{font-size:12.5px}.inst{padding-left:10px!important}.bar{height:22px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="wrap">
+<h1>股指觀察員</h1>
+<p class="sub">全球主要股票指數區間回報（價格回報）｜數據截至 2026 年 12 月 22 日收市</p>
+</div></header>
+
+<section aria-label="全球主要股票指數區間回報">
+<div class="chips"><span class="chip">YTD最佳 <strong>台灣加權</strong> <span class="up b">+33.50%</span></span><span class="chip">1週最佳 <strong>台灣加權</strong> <span class="up b">+7.11%</span></span><span class="chip">1月最佳 <strong>納斯達克</strong> <span class="up b">+9.41%</span></span><span class="chip">3月最佳 <strong>印度 Nifty 50</strong> <span class="up b">+9.16%</span></span><span class="chip">6月最佳 <strong>印度 Nifty 50</strong> <span class="up b">+5.65%</span></span><span class="chip">1年最佳 <strong>台灣加權</strong> <span class="up b">+37.36%</span></span></div>
+<p class="lede">15 個指數全部用 2026-12-22 收市。綠＝升、紅＝跌；紅框＝每期表現最好（費城半導體 SOX 不計入選項）。</p>
+<div class="card scroll">
+<table class="idx-table">
+<thead><tr><th scope="col">指數</th><th scope="col">最新收市</th><th scope="col">YTD</th><th scope="col">1週</th><th scope="col">1月</th><th scope="col">3月</th><th scope="col">6月</th><th scope="col">1年</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="idx"><span class="zh">道瓊斯</span><span class="en">Dow Jones</span></th><td class="r close">49,781.23</td><td class="r up">+3.57%</td><td class="r up">+4.33%</td><td class="r up">+3.39%</td><td class="r down">-4.02%</td><td class="r down">-3.74%</td><td class="r up">+2.93%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">標普500</span><span class="en">S&P 500</span></th><td class="r close">7,318.07</td><td class="r up">+6.90%</td><td class="r up">+6.16%</td><td class="r up">+5.90%</td><td class="r down">-5.75%</td><td class="r down">-2.07%</td><td class="r up">+6.39%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">納斯達克</span><span class="en">Nasdaq Comp.</span></th><td class="r close">24,745.98</td><td class="r up">+6.47%</td><td class="r up">+7.10%</td><td class="r up"><span class="best">+9.41%</span></td><td class="r down">-9.17%</td><td class="r down">-5.43%</td><td class="r up">+5.62%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">費城半導體</span><span class="en">SOX</span></th><td class="r close">9,662.63</td><td class="r up">+36.42%</td><td class="r up">+9.30%</td><td class="r up">+14.91%</td><td class="r down">-23.86%</td><td class="r down">-33.97%</td><td class="r up">+35.23%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">恒生指數</span><span class="en">Hang Seng</span></th><td class="r close">22,230.68</td><td class="r down">-13.26%</td><td class="r up">+0.47%</td><td class="r down">-0.80%</td><td class="r down">-11.39%</td><td class="r down">-6.47%</td><td class="r down">-13.84%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">上證綜合指數</span><span class="en">SSE Comp.</span></th><td class="r close">3,603.06</td><td class="r down">-9.22%</td><td class="r down">-0.68%</td><td class="r up">+1.96%</td><td class="r down">-8.83%</td><td class="r down">-13.45%</td><td class="r down">-8.02%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">南韓</span><span class="en">KOSPI</span></th><td class="r close">5,173.41</td><td class="r up">+22.76%</td><td class="r up">+3.26%</td><td class="r up">+6.23%</td><td class="r down">-26.28%</td><td class="r down">-43.24%</td><td class="r up">+26.00%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">日本日經225</span><span class="en">Nikkei 225</span></th><td class="r close">61,013.60</td><td class="r up">+21.20%</td><td class="r up">+4.84%</td><td class="r up">+8.11%</td><td class="r down">-6.16%</td><td class="r down">-15.67%</td><td class="r up">+21.05%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">台灣加權指數</span><span class="en">TAIEX</span></th><td class="r close">38,667.49</td><td class="r up"><span class="best">+33.50%</span></td><td class="r up"><span class="best">+7.11%</span></td><td class="r up">+7.31%</td><td class="r down">-19.11%</td><td class="r down">-19.01%</td><td class="r up"><span class="best">+37.36%</span></td></tr>
+<tr><th scope="row" class="idx"><span class="zh">英國</span><span class="en">FTSE 100</span></th><td class="r close">10,802.32</td><td class="r up">+8.77%</td><td class="r up">+1.86%</td><td class="r up">+4.41%</td><td class="r up">+0.88%</td><td class="r up">+3.49%</td><td class="r up">+9.49%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">德國</span><span class="en">DAX</span></th><td class="r close">25,939.93</td><td class="r up">+5.92%</td><td class="r up">+3.17%</td><td class="r up">+4.58%</td><td class="r up">+1.41%</td><td class="r up">+3.18%</td><td class="r up">+6.82%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">法國</span><span class="en">CAC 40</span></th><td class="r close">8,267.09</td><td class="r up">+1.44%</td><td class="r up">+1.76%</td><td class="r up">+4.28%</td><td class="r up">+1.38%</td><td class="r down">-1.58%</td><td class="r up">+1.80%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">印度</span><span class="en">Nifty 50</span></th><td class="r close">25,465.20</td><td class="r down">-2.54%</td><td class="r down">-1.68%</td><td class="r down">-1.30%</td><td class="r up"><span class="best">+9.16%</span></td><td class="r up"><span class="best">+5.65%</span></td><td class="r down">-2.70%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">越南</span><span class="en">VN-Index</span></th><td class="r close">1,619.59</td><td class="r down">-9.24%</td><td class="r down">-2.39%</td><td class="r down">-4.10%</td><td class="r down">-10.86%</td><td class="r down">-12.83%</td><td class="r down">-7.51%</td></tr>
+<tr><th scope="row" class="idx"><span class="zh">印尼</span><span class="en">IDX Composite</span></th><td class="r close">5,186.45</td><td class="r down">-40.02%</td><td class="r up">+1.29%</td><td class="r up">+0.78%</td><td class="r down">-17.37%</td><td class="r down">-15.21%</td><td class="r down">-40.01%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">註：YTD 相對上一年最後一個交易日收市；1週／1月／3月／6月／1年由最新收市日按曆日回推，非交易日取之前最近交易日。回報為價格回報，不計股息。來源：Yahoo Finance；越南 VN-Index 為 SSI。</p>
+</section>
+
+<section aria-label="各大銀行研究機構2027年底標普500目標價">
+<h2>各大銀行／研究機構 2027 年底標普500目標價</h2>
+<p class="lede">目標為 2027 年底，最新修訂至 2026 年 12 月中；隱含升幅以標普500 2026 年 12 月 22 日收市 7,318 點計算，不含股息。</p>
+<div class="chips" style="margin-top:0">
+<span class="chip plain">路透追蹤 16 家券商中位數 <strong>8,350</strong> <span class="up b">+14.1%</span></span>
+<span class="chip plain">彭博彙總 22 位策略師平均 <strong>8,250</strong> <span class="up b">+12.7%</span></span>
+<span class="chip plain">最高 9,000（德意志銀行）｜最低 7,700（摩根大通、富國銀行）</span>
+</div>
+<div class="card">
+<table class="target-table">
+<colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+<thead><tr><th scope="col" style="text-align:left;padding-left:16px">機構</th><th scope="col" style="text-align:left">2027年底目標（點）</th><th scope="col">隱含升幅</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="inst">德意志銀行</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="德意志銀行目標 9,000 點" style="width:94.74%;background:#1f3a5f"><span>9,000</span></div></td><td class="r up b">+23.0%</td></tr>
+<tr><th scope="row" class="inst">瑞銀全球研究</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="瑞銀全球研究目標 8,900 點" style="width:93.68%;background:#2f6fb2"><span>8,900</span></div></td><td class="r up b">+21.6%</td></tr>
+<tr><th scope="row" class="inst">高盛</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="高盛目標 8,700 點" style="width:91.58%;background:#2f6fb2"><span>8,700</span></div></td><td class="r up b">+18.9%</td></tr>
+<tr><th scope="row" class="inst">摩根士丹利</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="摩根士丹利目標 8,700 點" style="width:91.58%;background:#2f6fb2"><span>8,700</span></div></td><td class="r up b">+18.9%</td></tr>
+<tr><th scope="row" class="inst">巴克萊</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="巴克萊目標 8,700 點" style="width:91.58%;background:#2f6fb2"><span>8,700</span></div></td><td class="r up b">+18.9%</td></tr>
+<tr><th scope="row" class="inst">Oppenheimer</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="Oppenheimer目標 8,550 點" style="width:90.00%;background:#2f6fb2"><span>8,550</span></div></td><td class="r up b">+16.8%</td></tr>
+<tr><th scope="row" class="inst">滙豐</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="滙豐目標 8,500 點" style="width:89.47%;background:#2f6fb2"><span>8,500</span></div></td><td class="r up b">+16.2%</td></tr>
+<tr><th scope="row" class="inst">法國興業銀行</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="法國興業銀行目標 8,500 點" style="width:89.47%;background:#2f6fb2"><span>8,500</span></div></td><td class="r up b">+16.2%</td></tr>
+<tr><th scope="row" class="inst">花旗</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="花旗目標 8,300 點" style="width:87.37%;background:#2f6fb2"><span>8,300</span></div></td><td class="r up b">+13.4%</td></tr>
+<tr><th scope="row" class="inst">瑞銀財富管理</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="瑞銀財富管理目標 8,200 點" style="width:86.32%;background:#2f6fb2"><span>8,200</span></div></td><td class="r up b">+12.1%</td></tr>
+<tr><th scope="row" class="inst">Jefferies</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="Jefferies目標 8,200 點" style="width:86.32%;background:#2f6fb2"><span>8,200</span></div></td><td class="r up b">+12.1%</td></tr>
+<tr><th scope="row" class="inst">美國銀行</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="美國銀行目標 7,800 點" style="width:82.11%;background:#2f6fb2"><span>7,800</span></div></td><td class="r up b">+6.6%</td></tr>
+<tr><th scope="row" class="inst">摩根大通</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="摩根大通目標 7,700 點" style="width:81.05%;background:#2f6fb2"><span>7,700</span></div></td><td class="r up b">+5.2%</td></tr>
+<tr><th scope="row" class="inst">富國銀行</th><td class="barcell"><div class="ref base" aria-hidden="true"></div><div class="ref median" aria-hidden="true"></div><div class="bar" role="img" aria-label="富國銀行目標 7,700 點" style="width:81.05%;background:#2f6fb2"><span>7,700</span></div></td><td class="r up b">+5.2%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="legend">
+<span><span class="sw" style="border-left:2px dashed var(--down)"></span>現價 7,318（2026年12月22日收市）</span>
+<span><span class="sw" style="border-left:2px solid var(--amber)"></span>路透中位數 8,350</span>
+<span>棒形圖橫軸由 0 至 9,500 點</span>
+</div>
+<p class="note">備註：摩根大通 2026 年 12 月 15 日由 8,200 下調至 7,700、Jefferies 由 9,000 下調至 8,200，理由為聯儲局政策不確定性及 AI 投資回報疑慮；摩根士丹利 12 月 22 日重申 8,700，預計 2027 年 EPS 升至 420 美元。</p>
+<p class="note">來源：Reuters、Bloomberg 彙總（經公開報道轉載），數據截至 2026 年 12 月 23 日。</p>
+</section>
+
+<footer>
+<p class="disc">只供參考，唔構成投資建議。</p>
+</footer>
+</main>
+</body>
+</html>

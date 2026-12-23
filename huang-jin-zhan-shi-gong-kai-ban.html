@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>黃金戰士｜現貨金 XAU/USD 日報</title>
+<meta name="description" content="黃金戰士現貨金 XAU/USD 日報，2026年12月23日12:00。判斷：沽（等反彈受阻，唔追價）。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f1ea;
+    --bg-2:#ece6d8;
+    --panel:#fffdf7;
+    --panel-2:#f8f3e7;
+    --ink:#1d1a13;
+    --muted:#6f6757;
+    --line:#ddd2ba;
+    --gold:#a87b14;
+    --gold-bright:#c9971c;
+    --gold-soft:#f3e5bd;
+    --sell:#b3372c;
+    --sell-soft:#f7e3df;
+    --support:#1f7a5c;
+    --support-soft:#dff0e8;
+    --hero-bg:#171410;
+    --hero-ink:#f7efdb;
+    --hero-muted:#c9bda0;
+    --hero-line:#3a3325;
+    --shadow:0 18px 44px rgba(74,58,18,.13);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#100e0a;
+      --bg-2:#171410;
+      --panel:#1b1812;
+      --panel-2:#221e16;
+      --ink:#f2ead8;
+      --muted:#b3a78d;
+      --line:#38301f;
+      --gold:#e3b94e;
+      --gold-bright:#f0c75e;
+      --gold-soft:#332a14;
+      --sell:#ff8a7a;
+      --sell-soft:#3a201c;
+      --support:#62c79e;
+      --support-soft:#173128;
+      --hero-bg:#0b0906;
+      --hero-ink:#f7efdb;
+      --hero-muted:#c9bda0;
+      --hero-line:#332c1e;
+      --shadow:0 18px 44px rgba(0,0,0,.38);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 420px at 85% -120px, var(--gold-soft), transparent 62%),
+      linear-gradient(180deg, var(--bg), var(--bg-2));
+    color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{width:min(1120px,100% - 40px);margin:0 auto;padding:28px 0 44px}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(640px 300px at 88% -40px, rgba(201,151,28,.34), transparent 65%),
+      radial-gradient(420px 260px at -60px 115%, rgba(201,151,28,.18), transparent 60%),
+      var(--hero-bg);
+    color:var(--hero-ink);
+    border:1px solid var(--hero-line);
+    border-radius:26px;
+    padding:clamp(26px,4.5vw,48px);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .hero-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(227,185,78,.55);color:#f0c75e;
+    border-radius:999px;padding:5px 14px;font-size:.86rem;font-weight:700;letter-spacing:.14em;
+  }
+  .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#f0c75e}
+  .hero-date{color:var(--hero-muted);font-size:.95rem;font-weight:500}
+  h1{
+    font-family:"Noto Serif TC","Songti TC",serif;
+    font-size:clamp(2.7rem,7vw,4.6rem);
+    line-height:1.08;margin:20px 0 8px;font-weight:900;letter-spacing:.04em;
+  }
+  .subtitle{margin:0;color:var(--hero-muted);font-size:clamp(1rem,2.4vw,1.18rem);font-weight:500}
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,4vw,44px);
+    margin-top:32px;padding-top:30px;border-top:1px solid var(--hero-line);align-items:end;
+  }
+  .spot-label{color:var(--hero-muted);font-size:.92rem;font-weight:700;letter-spacing:.18em;margin:0}
+  .spot-price{
+    font-size:clamp(3.4rem,9vw,5.6rem);line-height:1.02;font-weight:900;color:#f5cf6b;margin:6px 0 4px;
+  }
+  .spot-meta{color:var(--hero-muted);margin:0;font-size:.98rem}
+  .call{
+    border:1px solid rgba(255,138,122,.45);
+    background:rgba(179,55,44,.16);
+    border-radius:20px;padding:22px 24px;
+  }
+  .call-label{margin:0;color:#ffb4a6;font-size:.9rem;font-weight:700;letter-spacing:.18em}
+  .call-main{margin:4px 0 6px;font-size:clamp(2rem,5vw,2.7rem);line-height:1.15;font-weight:900}
+  .call-sub{margin:0;color:var(--hero-muted);font-size:1.02rem}
+
+  /* ---------- big stat cards ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+  .stat{
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;
+    padding:22px 22px 18px;box-shadow:0 8px 24px rgba(74,58,18,.07);
+  }
+  .stat .k{margin:0;color:var(--muted);font-size:.9rem;font-weight:700;letter-spacing:.14em}
+  .stat .v{margin:6px 0 2px;font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.12;font-weight:900}
+  .stat .d{margin:0;color:var(--muted);font-size:.93rem}
+  .stat.gold .v{color:var(--gold)}
+  .stat.sell .v{color:var(--sell)}
+  .stat.target .v{color:var(--support)}
+
+  /* ---------- sections ---------- */
+  .cols{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;margin-top:18px;align-items:start}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:22px;
+    padding:clamp(22px,3.4vw,32px);box-shadow:0 8px 24px rgba(74,58,18,.07);
+  }
+  .card + .card{margin-top:18px}
+  h2{
+    font-family:"Noto Serif TC","Songti TC",serif;
+    font-size:1.5rem;margin:0 0 4px;font-weight:900;letter-spacing:.03em;
+  }
+  .card .lede{margin:0 0 18px;color:var(--muted);font-size:.98rem}
+  .plan-row{
+    display:grid;grid-template-columns:92px 1fr;gap:14px;
+    padding:15px 0;border-top:1px dashed var(--line);align-items:baseline;
+  }
+  .plan-row:first-of-type{border-top:0;padding-top:2px}
+  .plan-row .tag{
+    font-weight:900;font-size:.95rem;letter-spacing:.1em;
+    padding:3px 0;text-align:center;border-radius:999px;white-space:nowrap;
+  }
+  .tag.entry{background:var(--sell-soft);color:var(--sell)}
+  .tag.invalid{background:var(--gold-soft);color:var(--gold)}
+  .tag.target{background:var(--support-soft);color:var(--support)}
+  .plan-row p{margin:0;font-size:1.05rem}
+  .plan-row .big{font-size:1.28rem;font-weight:900}
+  .targets{display:flex;flex-wrap:wrap;gap:8px 22px}
+  .targets span{white-space:nowrap}
+
+  /* price ladder */
+  .ladder{margin:6px 0 2px}
+  .rung{
+    display:grid;grid-template-columns:118px 1fr auto;gap:12px;align-items:center;
+    padding:10px 12px;border-radius:12px;font-size:.98rem;
+  }
+  .rung .lvl{font-weight:900;font-size:1.04rem;white-space:nowrap}
+  .rung .bar{height:8px;border-radius:999px;background:var(--panel-2);position:relative;overflow:hidden}
+  .rung .bar i{position:absolute;inset:0 auto 0 0;border-radius:999px}
+  .rung .what{color:var(--muted);white-space:nowrap;font-size:.92rem}
+  .rung.res .bar i{background:var(--sell);opacity:.75}
+  .rung.entry-zone{background:var(--sell-soft)}
+  .rung.entry-zone .bar i{background:var(--sell)}
+  .rung.now{background:var(--gold-soft);outline:1px solid var(--gold-bright)}
+  .rung.now .lvl{color:var(--gold);font-size:1.18rem}
+  .rung.now .bar i{background:var(--gold-bright)}
+  .rung.now .what{color:var(--gold);font-weight:900}
+  .rung.sup .bar i{background:var(--support);opacity:.8}
+  .rung.invalid-rung .bar i{background:var(--gold-bright);opacity:.65}
+  .ladder-note{margin:12px 2px 0;color:var(--muted);font-size:.92rem}
+
+  /* review + score */
+  .verdict{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;
+  }
+  .verdict .pill{
+    background:var(--gold-soft);color:var(--gold);font-weight:900;
+    border-radius:999px;padding:4px 16px;font-size:1rem;white-space:nowrap;
+  }
+  .verdict .when{color:var(--muted);font-size:.95rem}
+  .card p.body{margin:0 0 14px;font-size:1.04rem}
+  .score{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px;
+  }
+  .score div{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:14px;
+    padding:12px 6px 9px;text-align:center;
+  }
+  .score .n{font-size:1.7rem;font-weight:900;line-height:1.15}
+  .score .t{color:var(--muted);font-size:.86rem;font-weight:700;letter-spacing:.06em}
+  .score .hit .n{color:var(--support)}
+  .score .partial .n{color:var(--gold)}
+  .score .miss .n{color:var(--sell)}
+
+  /* market context */
+  .ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .ctx div{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .ctx .k{margin:0;color:var(--muted);font-size:.88rem;font-weight:700;letter-spacing:.1em}
+  .ctx .v{margin:4px 0 2px;font-size:1.65rem;font-weight:900;line-height:1.2}
+  .ctx .d{margin:0;color:var(--muted);font-size:.92rem}
+  .ctx .event .v{color:var(--gold);font-size:1.45rem}
+
+  footer{
+    margin-top:26px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.94rem;
+    display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;
+  }
+  footer p{margin:0}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;align-items:start}
+    .stats{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+    .ctx{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .wrap{width:calc(100% - 28px);padding-top:16px}
+    .hero{border-radius:20px;padding:24px 20px}
+    .stats{gap:12px}
+    .stat{padding:18px 16px 14px}
+    .plan-row{grid-template-columns:1fr;gap:6px}
+    .plan-row .tag{justify-self:start;padding:3px 16px}
+    .rung{grid-template-columns:104px 1fr;row-gap:2px}
+    .rung .what{grid-column:2}
+    .score{grid-template-columns:repeat(3,1fr)}
+    .score div:nth-child(4),.score div:nth-child(5){grid-column:span 1}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="badge">公開版</span>
+      <span class="hero-date num">2026年12月23日（星期三）12:00 HKT</span>
+    </div>
+    <h1>黃金戰士</h1>
+    <p class="subtitle">現貨金 XAU/USD 日報｜2026年12月23日12:00</p>
+    <div class="hero-grid">
+      <div>
+        <p class="spot-label">現貨金 XAU/USD</p>
+        <p class="spot-price num">3596.07</p>
+        <p class="spot-meta">12:10 HKT 報價（gold-api.com 現貨 XAU/USD）</p>
+      </div>
+      <div class="call">
+        <p class="call-label">今日判斷</p>
+        <p class="call-main">沽</p>
+        <p class="call-sub">等反彈受阻，唔追價</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="重點數字">
+    <div class="stat gold">
+      <p class="k">現貨金</p>
+      <p class="v num">3596.07</p>
+      <p class="d">12:10 HKT</p>
+    </div>
+    <div class="stat sell">
+      <p class="k">判斷</p>
+      <p class="v">沽</p>
+      <p class="d">等反彈受阻，唔追價</p>
+    </div>
+    <div class="stat">
+      <p class="k">失效位</p>
+      <p class="v num">3637</p>
+      <p class="d">1小時收市企穩其上</p>
+    </div>
+    <div class="stat target">
+      <p class="k">第一目標</p>
+      <p class="v num">3580</p>
+      <p class="d">其後 3565–3568／3537–3550</p>
+    </div>
+  </section>
+
+  <div class="cols">
+    <div>
+      <section class="card" aria-labelledby="plan-h">
+        <h2 id="plan-h">交易計劃</h2>
+        <p class="lede">唔喺現價追沽，等反彈去阻力區受阻先出手；跌穿支持就等反抽再沽。</p>
+        <div class="plan-row">
+          <span class="tag entry">入場</span>
+          <p>反彈 <span class="big num">3604–3613</span> 受阻沽；或1小時收市跌穿 <span class="num"><strong>3580</strong></span> 後，於 <span class="big num">3580–3595</span> 反彈沽。</p>
+        </div>
+        <div class="plan-row">
+          <span class="tag invalid">失效</span>
+          <p>1小時收市企穩 <span class="big num">3637</span> 之上，沽出判斷失效。</p>
+        </div>
+        <div class="plan-row">
+          <span class="tag target">目標</span>
+          <p class="targets">
+            <span>第一 <span class="big num">3580</span></span>
+            <span>第二 <span class="big num">3565–3568</span></span>
+            <span>第三 <span class="big num">3537–3550</span></span>
+          </p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="ctx-h">
+        <h2 id="ctx-h">市場背景</h2>
+        <p class="lede">美元同美債息企穩高位，金價反彈空間受壓；今晚數據係關鍵變數。</p>
+        <div class="ctx">
+          <div>
+            <p class="k">美元指數 DXY</p>
+            <p class="v num">106.24</p>
+            <p class="d">美元偏強</p>
+          </div>
+          <div>
+            <p class="k">美國10年期債息</p>
+            <p class="v num">5.011%</p>
+            <p class="d">企穩5%之上</p>
+          </div>
+          <div class="event">
+            <p class="k">今晚焦點</p>
+            <p class="v num">21:30 HKT</p>
+            <p class="d">美國11月 PCE 通脹數據</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card" aria-labelledby="ladder-h">
+        <h2 id="ladder-h">支持／阻力</h2>
+        <p class="lede">由上而下：失效位、阻力、沽出區、現價、支持同目標。</p>
+        <div class="ladder">
+          <div class="rung invalid-rung">
+            <span class="lvl num">3637</span>
+            <span class="bar"><i style="width:100%"></i></span>
+            <span class="what">失效位</span>
+          </div>
+          <div class="rung res">
+            <span class="lvl num">3618–3630</span>
+            <span class="bar"><i style="width:88%"></i></span>
+            <span class="what">阻力</span>
+          </div>
+          <div class="rung entry-zone">
+            <span class="lvl num">3604–3613</span>
+            <span class="bar"><i style="width:76%"></i></span>
+            <span class="what">沽出區／阻力</span>
+          </div>
+          <div class="rung now">
+            <span class="lvl num">3596.07</span>
+            <span class="bar"><i style="width:62%"></i></span>
+            <span class="what">現價</span>
+          </div>
+          <div class="rung sup">
+            <span class="lvl num">3580–3589</span>
+            <span class="bar"><i style="width:50%"></i></span>
+            <span class="what">支持／第一目標 3580</span>
+          </div>
+          <div class="rung sup">
+            <span class="lvl num">3565–3568</span>
+            <span class="bar"><i style="width:38%"></i></span>
+            <span class="what">支持／第二目標</span>
+          </div>
+          <div class="rung sup">
+            <span class="lvl num">3537–3550</span>
+            <span class="bar"><i style="width:24%"></i></span>
+            <span class="what">第三目標</span>
+          </div>
+        </div>
+        <p class="ladder-note">支持：3580–3589／3565–3568；阻力：3604–3613／3618–3630。</p>
+      </section>
+
+      <section class="card" aria-labelledby="review-h">
+        <h2 id="review-h">上次判斷回顧</h2>
+        <div class="verdict">
+          <span class="pill">部分命中</span>
+          <span class="when">今早 08:14 判斷：沽</span>
+        </div>
+        <p class="body">金價升至 <strong class="num">3612.25</strong>，入沽出區後受阻回落，方向正確；但目標 <strong class="num">3580</strong> 未到，所以評為部分命中。</p>
+        <div class="score" aria-label="累計評分">
+          <div><div class="n num">23</div><div class="t">累計已評</div></div>
+          <div class="hit"><div class="n num">5</div><div class="t">命中</div></div>
+          <div class="partial"><div class="n num">12</div><div class="t">部分命中</div></div>
+          <div class="miss"><div class="n num">2</div><div class="t">未命中</div></div>
+          <div><div class="n num">4</div><div class="t">落空</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>黃金戰士｜現貨金 XAU/USD 日報｜2026年12月23日12:00（現貨金報價 12:10 HKT，gold-api.com）</p>
+    <p>市場評論只供參考，唔構成交易建議。</p>
+  </footer>
+
+</main>
+</body>
+</html>
